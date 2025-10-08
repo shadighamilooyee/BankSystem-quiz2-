@@ -5,8 +5,7 @@ namespace quiz2.Interfaces.IRepository
 {
     public interface ITransactionRepository
     {
-        List<Transaction> GetMyAllTransactionsAsSource(string sourcecardnumber);
-        List<Transaction> GetMyAllTransactionsAsDetination(string destinationcardnumber);
+        List<Transaction> GetMyAllTransactions(string cardnumber);
         void AddTransaction(Transaction transaction);
         float GetSumOfDailytransfers(string sourcecardnumber);
     }

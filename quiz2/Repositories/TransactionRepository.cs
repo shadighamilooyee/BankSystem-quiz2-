@@ -10,27 +10,21 @@ namespace quiz2.Repositories
     public class TransactionRepository : ITransactionRepository
     {
         private readonly AppDbContext _context = new();
-        public List<Transaction> GetMyAllTransactionsAsSource(string sourcecardnumber)
-        {
-            return _context.Transactions
-                .AsNoTracking()
-                .Include(t => t.SourceCard)
-                .Where(t => t.SourceCardNumber == sourcecardnumber)
-                .ToList();
-        }
-        public List<Transaction> GetMyAllTransactionsAsDetination(string destinationcardnumber)
+        public List<Transaction> GetMyAllTransactions(string cardnumber)
         {
             return _context.Transactions
                 .AsNoTracking()
                 .Include(t => t.DestinationCard)
-                .Where(t => t.DestinationCardNumber == destinationcardnumber)
+                .Where(t => t.DestinationCardNumber == cardnumber || t.SourceCardNumber == cardnumber)
                 .ToList();
         }
-        public float GetSumOfDailytransfers(string sourcecardnumber)
+        public float GetSumOfDailytransfers(string cardnumber)
         {
             var today = DateTime.Today;
-            return GetMyAllTransactionsAsSource(sourcecardnumber)
-                .Where(t => t.TransactionDate.Date == today && t.IsSuccessful)
+            return GetMyAllTransactions(cardnumber)
+                .Where(t => t.SourceCardNumber == cardnumber && 
+                t.TransactionDate.Date == today 
+                && t.IsSuccessful)
                 .Sum(t => t.Amount);
         }
         public void AddTransaction(Transaction transaction)

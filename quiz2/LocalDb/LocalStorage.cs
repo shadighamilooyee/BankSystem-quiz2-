@@ -9,6 +9,6 @@ namespace quiz2.LocalDb
 {
     public class LocalStorage
     {
-        public static Card CurrentCardUser { get; set; }
+        public static Card? CurrentCardUser { get; set; }
     }
 }

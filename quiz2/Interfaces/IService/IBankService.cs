@@ -10,9 +10,12 @@ namespace quiz2.Services
     public interface IBankService
     {
         void Transfer(string sourcecard, string destinationcard, float amount);
-        List<Transaction> GetTransactionsAsSource(string cardnumber);
-        List<Transaction> GetTransactionsAsDetination(string cardnumber);
+        List<Transaction> GetTransactions(string cardnumber);
         void ChangeWrongInputForCard(string cardnumber);
         bool CheckWrongInput(string cardnumber);
+        void ChangeCardPassword(string cardnumber, string newpassword);
+        string DestinationCardOwner(string destinationcard);
+        void GenerateVerificationCode();
+        bool CheckVerificationCode(int inputcode);
     }
 }

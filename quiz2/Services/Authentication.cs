@@ -11,14 +11,13 @@ namespace quiz2.Services
         private readonly ICardRepository _cardrepo = new CardRepository();
         public bool Login(string cardnumber, string password)
         {
+            if (cardnumber.Length != 16)
+                throw new Exception("Card Number Must Have 16 Characters");
+
             var carduser = _cardrepo.GetCardForAuthentication(cardnumber, password);
 
-            if (carduser != null)
-            {
-                LocalStorage.CurrentCardUser = carduser;
-                return true;
-            }
-            return false;
+            LocalStorage.CurrentCardUser = carduser;
+            return true;
         }
     }
 }
